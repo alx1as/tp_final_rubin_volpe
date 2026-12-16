@@ -1,38 +1,119 @@
-# TRAMA — Seguimiento psicopedagógico
+# TRAMA — Sistema de seguimiento psicopedagógico
 
-Trabajo Final Integrador de la Tecnicatura Universitaria en Programación, Universidad Tecnológica Nacional. Grupo 157 — Alexia Rubin y María Victoria Volpe.
+Trabajo Final Integrador de la Tecnicatura Universitaria en Programación a Distancia — Universidad Tecnológica Nacional (UTN).
 
-TRAMA centraliza el seguimiento de pacientes por profesional: admisión, trayectoria escolar, equipo interviniente, objetivos, sesiones, observaciones, evidencias, cronología e informes. Incorpora transcripción de audio y asistencia de IA para organizar registros y redactar borradores, siempre sujetos a revisión profesional. Se utilizan datos ficticios para las pruebas y la demostración académica.
+**Grupo 157 · 2026**
 
-## Arquitectura y documentación
+- **Integrantes:** Alexia Rubin y María Victoria Volpe.
+- **Tutor:** Sergio Andrés Antonini.
 
-- Frontend: React, TypeScript y Vite. Módulos organizados por dominio, servicios HTTP y estado de edición compartido.
-- Backend: FastAPI, SQLModel y PostgreSQL. Autenticación por sesiones opacas con cookie HttpOnly, autorización por pertenencia y registro transaccional de sesiones y observaciones.
-- Integraciones: Groq para transcripción, organización de registros y borradores de informes.
-- [Propuesta y alcance](PropuestadeProyecto.md)
-- [Frontend](frontend/README.md) · [Backend](backend/README.md) · [Contratos de API](backend/CONTRATOS.md)
-- [Organización asistida](docs/ORGANIZACION_IA.md) · [Registro unificado](docs/REGISTRO_UNIFICADO_IA.md)
-- [Validación y pruebas](docs/VALIDACION.md)
+## Materiales de entrega
 
-## Instalación y ejecución
+| Recurso | Enlace |
+| --- | --- |
+| Sistema publicado | [Acceder a TRAMA](https://trama-86wp.onrender.com) |
+| Informe final | [Consultar informe en PDF](docs/TRAMA_Informe_Final_Grupo_157.pdf) |
+| Video explicativo y demostración | [Ver presentación final](https://www.youtube.com/watch?v=kRajK-GhxH0) |
 
-## Requisitos
+## Descripción del proyecto
+
+TRAMA es una aplicación web orientada a psicopedagogos e integradores que realizan el seguimiento de niños y adolescentes.
+
+El proyecto surge de las dificultades para documentar sesiones consecutivas, recuperar información dispersa y elaborar informes a partir de registros acumulados durante el tratamiento.
+
+La aplicación centraliza el seguimiento de cada paciente y permite reutilizar las observaciones registradas durante las sesiones como evidencias de los objetivos de trabajo y como fuentes para la elaboración de informes.
+
+Incorpora herramientas de transcripción de audio y asistencia mediante inteligencia artificial para reducir las tareas de documentación, manteniendo la revisión y validación del contenido bajo responsabilidad del profesional.
+
+## Funcionalidades
+
+- Registro y autenticación de profesionales con espacios de trabajo individuales.
+- Gestión de pacientes, admisión, trayectoria escolar y profesionales intervinientes.
+- Definición de objetivos terapéuticos, estados y consulta de evidencias vinculadas.
+- Registro unificado de sesiones y observaciones.
+- Grabación de audio, reproducción y transcripción editable.
+- Organización asistida de registros mediante inteligencia artificial.
+- Cronología del seguimiento con acceso a los registros de origen.
+- Elaboración manual o asistida de informes por período.
+- Edición, vista previa y gestión de informes en estado borrador o finalizado.
+- Interfaz adaptable a dispositivos móviles y protección de cambios pendientes de guardado.
+
+## Arquitectura y tecnologías
+
+El sistema se organiza mediante un frontend React, una API REST desarrollada con FastAPI y una base de datos relacional PostgreSQL.
+
+El backend utiliza una arquitectura de monolito modular, separando las rutas, validaciones, modelos de datos, reglas de negocio e integraciones externas.
+
+| Componente | Tecnologías |
+| --- | --- |
+| Frontend | React, TypeScript, Vite, CSS |
+| Backend | Python, FastAPI, Uvicorn |
+| Modelado y validación | SQLModel, Pydantic |
+| Base de datos | PostgreSQL, psycopg |
+| Inteligencia artificial | Groq, Whisper, GPT-OSS |
+| Seguridad | Argon2, sesiones revocables, cookies HttpOnly |
+| Pruebas | Pytest, Node.js Test Runner, ESLint |
+| Control de versiones y CI | Git, GitHub, GitHub Actions |
+| Despliegue | Docker, Render, Neon |
+
+### Decisiones técnicas relevantes
+
+- Modelo relacional que permite consultar las observaciones desde las sesiones, las evidencias de los objetivos y la cronología, sin duplicar registros.
+- Autenticación mediante sesiones revocables y autorización por pertenencia de los datos, verificadas en el backend.
+- Guardado transaccional de sesiones y observaciones para evitar registros parciales.
+- Generación de informes basada en las sesiones del período seleccionado y en el estado de los objetivos según sus fechas.
+- Paginación, índices y reutilización de conexiones a PostgreSQL.
+- Integraciones de IA independientes de las operaciones de persistencia, permitiendo continuar el registro manual cuando el proveedor externo no está disponible.
+- Construcción Docker multietapa que reúne el frontend compilado y la API bajo un mismo origen.
+
+## Organización del repositorio
+
+```text
+.
+├── frontend/             # Interfaz web y pruebas del frontend
+├── backend/
+│   ├── app/              # API, modelos, servicios e integraciones
+│   ├── scripts/          # Scripts auxiliares y datos de demostración
+│   ├── tests/            # Pruebas unitarias y de integración
+│   ├── init.sql          # Esquema de la base de datos
+│   └── .env.example      # Configuración de ejemplo
+├── docs/                 # Documentación y entregas académicas
+├── scripts/              # Ejecución del entorno de desarrollo
+├── .github/workflows/    # Verificaciones automatizadas
+├── Dockerfile
+└── README.md
+```
+
+## Instalación y ejecución local
+
+### Requisitos
 
 - Node.js 24 o superior y npm.
 - Python 3.13.
-- PostgreSQL 16 o superior, con las herramientas `psql` y `createdb` disponibles.
+- PostgreSQL 16 o superior, con las herramientas `psql` y `createdb`.
+- Una clave de Groq para utilizar las funcionalidades asistidas por IA.
 
-## Dependencias
+### Obtener el repositorio
 
-Ejecutar desde la raíz del repositorio.
+```bash
+git clone https://github.com/alx1as/tp_final_rubin_volpe.git
+cd tp_final_rubin_volpe
+```
+
+### Instalar dependencias
+
+Ejecutar los siguientes comandos desde la raíz del repositorio.
 
 **Windows (PowerShell)**
 
 ```powershell
 npm ci --prefix frontend
 py -3.13 -m venv backend/.venv
-.\backend\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
-Copy-Item backend\.env.example backend\.env
+.\backend\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+
+if (-not (Test-Path backend/.env)) {
+    Copy-Item backend/.env.example backend/.env
+}
 ```
 
 **Linux / macOS**
@@ -41,50 +122,180 @@ Copy-Item backend\.env.example backend\.env
 npm ci --prefix frontend
 python3.13 -m venv backend/.venv
 backend/.venv/bin/python -m pip install -r backend/requirements.txt
-cp backend/.env.example backend/.env
+
+if [ ! -f backend/.env ]; then
+    cp backend/.env.example backend/.env
+fi
 ```
 
-## PostgreSQL
+### Configurar PostgreSQL
 
-Crear la base e instalar el esquema **una sola vez** sobre una base vacía, con un usuario de PostgreSQL que tenga los permisos correspondientes:
+Crear la base e instalar el esquema una sola vez sobre una base vacía, utilizando un usuario de PostgreSQL con los permisos correspondientes.
 
 ```bash
 createdb -h localhost -U USUARIO seguimiento
 psql -h localhost -U USUARIO -d seguimiento -v ON_ERROR_STOP=1 -f backend/init.sql
 ```
 
-Configurar `DATABASE_URL` en `backend/.env` con las credenciales locales:
+En instalaciones existentes, conservar la base y aplicar únicamente las migraciones que correspondan. No volver a ejecutar el esquema inicial sobre una base en uso.
+
+### Variables de entorno
+
+Configurar el archivo `backend/.env` a partir de `backend/.env.example`.
 
 ```dotenv
 DATABASE_URL=postgresql+psycopg://USUARIO:CONTRASEÑA@localhost:5432/seguimiento
 ALLOWED_ORIGINS=["http://localhost:5173","http://127.0.0.1:5173"]
 SESSION_COOKIE_SECURE=false
+
+GROQ_API_KEY=
+GROQ_MODEL=openai/gpt-oss-20b
 ```
 
-En instalaciones existentes, conservar la base y el archivo `.env`; no volver a ejecutar `backend/init.sql`.
+| Variable | Descripción |
+| --- | --- |
+| `DATABASE_URL` | Conexión a PostgreSQL. |
+| `ALLOWED_ORIGINS` | Orígenes autorizados para las solicitudes. |
+| `SESSION_COOKIE_SECURE` | Configuración de cookies para HTTP local o HTTPS en producción. |
+| `GROQ_API_KEY` | Clave del proveedor de inteligencia artificial. |
+| `GROQ_MODEL` | Modelo de generación de texto configurado. |
 
-## Ejecución
+La clave de Groq puede obtenerse desde [Groq Console](https://console.groq.com/keys).
+
+Sin esta clave, las funcionalidades manuales permanecen disponibles.
+
+Las credenciales deben mantenerse fuera del repositorio. No publicar el archivo `.env`.
+
+### Iniciar la aplicación
+
+Desde la raíz del repositorio:
 
 ```bash
 npm run dev
 ```
 
-- Aplicación: http://localhost:5173
-- API: http://127.0.0.1:8000
-- Swagger: http://127.0.0.1:8000/docs
-- Salud de PostgreSQL: http://127.0.0.1:8000/api/salud
+El comando inicia simultáneamente el frontend y el backend.
 
-El comando inicia frontend (Vite) y backend (FastAPI). Para detenerlos, `Ctrl+C`.
+| Servicio | Dirección |
+| --- | --- |
+| Aplicación | http://localhost:5173 |
+| API | http://127.0.0.1:8000 |
+| Documentación Swagger | http://127.0.0.1:8000/docs |
+| Estado de PostgreSQL | http://127.0.0.1:8000/api/salud |
 
+Para detener ambos procesos, utilizar `Ctrl+C`.
 
-## Publicación
+## Despliegue en producción
 
-El `Dockerfile` construye el frontend y publica los archivos estáticos y la API bajo un mismo origen. No requiere cambiar rutas, CORS ni la política de cookies para comunicar dos sitios distintos.
+TRAMA se encuentra publicado en:
 
-1. Crear una base PostgreSQL vacía e instalar `backend/init.sql` una sola vez (en una base existente, aplicar únicamente las migraciones pendientes).
-2. Configurar el servicio Docker desde la raíz del repositorio. Definir `DATABASE_URL` con el esquema `postgresql+psycopg://`, `ALLOWED_ORIGINS` como lista JSON con el origen HTTPS público, `SESSION_COOKIE_SECURE=true`, y `GROQ_API_KEY` si se utiliza IA. No publicar secretos.
-3. La plataforma debe terminar HTTPS y redirigir al puerto del contenedor (`PORT`, por defecto 8000). Verificar `/api/salud`, acceso, micrófono e informes desde la URL pública.
+**https://trama-86wp.onrender.com**
 
-Para construir localmente (si Docker está instalado): `docker build -t trama .`. Para una comprobación por HTTP local, se puede ejecutar con `SESSION_COOKIE_SECURE=false` y el origen `http://localhost:8000`; en un despliegue HTTPS debe quedar en `true`.
+- **Render:** alojamiento del frontend compilado y la API mediante Docker.
+- **Neon:** alojamiento de la base de datos PostgreSQL.
+- **Groq:** servicios externos de transcripción y generación de texto.
 
-La configuración de publicación no sustituye la inicialización de la base ni acredita un despliegue ya activo. La URL pública, el informe final y el video se incorporarán a este README al completar la entrega.
+El Dockerfile utiliza una construcción multietapa: Node.js compila el frontend y una segunda imagen basada en Python ejecuta FastAPI y sirve los archivos estáticos resultantes.
+
+La configuración de producción se administra mediante variables de entorno, sin incorporar credenciales al código fuente.
+
+### Reproducir el despliegue
+
+1. Crear una base PostgreSQL e instalar el esquema correspondiente.
+2. Configurar un servicio Docker desde la raíz del repositorio.
+3. Definir `DATABASE_URL`, `ALLOWED_ORIGINS`, `SESSION_COOKIE_SECURE=true` y `GROQ_API_KEY`.
+4. Configurar HTTPS y el puerto del contenedor mediante `PORT` (8000 por defecto).
+5. Verificar la conexión a la base, la autenticación y las funcionalidades asistidas.
+
+Para construir la imagen localmente:
+
+```bash
+docker build -t trama .
+```
+
+La construcción de la imagen no sustituye la configuración ni la inicialización de PostgreSQL.
+
+## Pruebas y validación
+
+El proyecto incluye pruebas automatizadas de frontend y backend, verificaciones de integración con PostgreSQL y recorridos de validación manual.
+
+Resultados documentados en el informe final:
+
+| Suite | Pruebas aprobadas | Fallos |
+| --- | ---: | ---: |
+| Frontend | 13 | 0 |
+| Backend | 437 | 0 |
+
+Las pruebas contemplan reglas críticas del sistema: aislamiento entre profesionales, validación de datos, transacciones, concurrencia, relaciones entre registros, generación de informes y protección de cambios pendientes.
+
+### Frontend
+
+```bash
+npm --prefix frontend test
+npm --prefix frontend run lint
+npm --prefix frontend run build
+```
+
+### Backend
+
+Activar el entorno virtual `backend/.venv` e instalar las dependencias de desarrollo:
+
+```bash
+python -m pip install -r backend/requirements-dev.txt
+```
+
+Ejecutar las pruebas unitarias:
+
+```bash
+python -m pytest -c backend/pytest.ini -m "not integration" -q
+```
+
+Para ejecutar la suite con PostgreSQL, configurar `POSTGRES_BIN` con la ubicación de los binarios de PostgreSQL.
+
+En Linux / macOS:
+
+```bash
+export POSTGRES_BIN="$(pg_config --bindir)"
+python backend/tests/run_postgres_tests.py
+```
+
+El runner crea una instancia temporal exclusiva para las pruebas, independiente de las bases de desarrollo y producción.
+
+GitHub Actions ejecuta las verificaciones automatizadas ante cambios en el repositorio y pull requests.
+
+Consultar [Validación y pruebas](docs/VALIDACION.md) para conocer los recorridos y criterios de comprobación.
+
+## Documentación técnica y académica
+
+### Entregas académicas
+
+- [Propuesta y alcance del proyecto](PropuestadeProyecto.md)
+- [Propuesta formal](docs/Propuesta_TPF_Volpe_Rubin.pdf)
+- [Arquitectura de datos y diseño modular](docs/TFI_Unidad3_Volpe_Rubin_Arquitectura%20de%20datos%20y%20dise%C3%B1o%20modular.pdf)
+- [Informe final](docs/TRAMA_Informe_Final_Grupo_157.pdf)
+
+### Documentación técnica
+
+- [Frontend](frontend/README.md)
+- [Backend](backend/README.md)
+- [Contratos de la API](backend/CONTRATOS.md)
+- [Organización asistida por IA](docs/ORGANIZACION_IA.md)
+- [Registro unificado de sesiones](docs/REGISTRO_UNIFICADO_IA.md)
+- [Validación y pruebas](docs/VALIDACION.md)
+- [Esquema de base de datos](backend/init.sql)
+
+## Limitaciones y evolución futura
+
+La versión actual está orientada al ejercicio profesional individual y no contempla el seguimiento compartido entre cuentas ni la administración de permisos institucionales.
+
+Las funcionalidades de inteligencia artificial dependen de la disponibilidad del proveedor externo. No realizan diagnósticos ni sustituyen las decisiones profesionales.
+
+Como posible evolución se plantea incorporar plantillas personalizables para sesiones e informes, adaptadas a las distintas metodologías y ámbitos de trabajo psicopedagógico.
+
+Las pruebas y la demostración académica utilizan datos ficticios. Antes de incorporar información real, deberán evaluarse las condiciones de confidencialidad y tratamiento de datos sensibles, especialmente en las integraciones externas.
+
+---
+
+TRAMA · Grupo 157
+
+Trabajo Final Integrador — Universidad Tecnológica Nacional · 2026
