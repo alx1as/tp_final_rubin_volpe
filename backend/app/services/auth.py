@@ -12,12 +12,15 @@ from sqlmodel import Session, select
 from app.core.security import dummy_password_hash, hash_password, hash_token, verify_password
 from app.models import Profesional, SesionAutenticacion
 from app.schemas.auth import Credenciales, Registro
+from app.services.paciente_demo import cargar, revisar_datos
 
 
 SESSION_SECONDS = 8 * 60 * 60
 
 
-def registrar_profesional(datos: Registro, session: Session) -> Profesional:
+def registrar_profesional(
+    datos: Registro, session: Session, *, demo_auto_seed: bool = False,
+) -> Profesional:
     profesional = Profesional(
         nombre=datos.nombre,
         apellido=datos.apellido,
@@ -26,10 +29,18 @@ def registrar_profesional(datos: Registro, session: Session) -> Profesional:
     )
     session.add(profesional)
     try:
-        session.commit()
+        session.flush()
     except IntegrityError:
         session.rollback()
         raise HTTPException(status_code=409, detail="No se pudo registrar el correo indicado") from None
+    try:
+        if demo_auto_seed:
+            cargar(session, revisar_datos(), profesional)
+        session.commit()
+    except Exception:
+        # La cuenta y el caso de demostración se guardan juntos o no se guardan.
+        session.rollback()
+        raise
     session.refresh(profesional)
     return profesional
 

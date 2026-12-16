@@ -20,6 +20,7 @@ class Settings(BaseSettings):
 
     database_url: SecretStr
     session_cookie_secure: bool = False
+    demo_auto_seed: bool = False
     groq_api_key: SecretStr | None = None
     groq_model: str = "openai/gpt-oss-20b"
     allowed_origins: list[str] = Field(default_factory=lambda: [
@@ -56,6 +57,6 @@ def load_settings() -> Settings:
     except (ValidationError, SettingsError):
         raise RuntimeError(
             "Configuración inválida: revise DATABASE_URL, ALLOWED_ORIGINS y "
-            "SESSION_COOKIE_SECURE en el entorno o backend/.env. "
+            "SESSION_COOKIE_SECURE y DEMO_AUTO_SEED en el entorno o backend/.env. "
             "Use backend/.env.example como referencia."
         ) from None
