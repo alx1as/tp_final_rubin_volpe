@@ -279,8 +279,6 @@ Consultar [Validación y pruebas](docs/VALIDACION.md) para conocer los recorrido
 - [Frontend](frontend/README.md)
 - [Backend](backend/README.md)
 - [Contratos de la API](backend/CONTRATOS.md)
-- [Organización asistida por IA](docs/ORGANIZACION_IA.md)
-- [Registro unificado de sesiones](docs/REGISTRO_UNIFICADO_IA.md)
 - [Validación y pruebas](docs/VALIDACION.md)
 - [Esquema de base de datos](backend/init.sql)
 
