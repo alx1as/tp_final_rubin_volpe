@@ -11,8 +11,10 @@ router = APIRouter(prefix="/auth", tags=["Autenticación"])
 
 
 @router.post("/registro", response_model=ProfesionalPublico, status_code=status.HTTP_201_CREATED)
-def registrar(datos: Registro, session: SesionDB):
-    return registrar_profesional(datos, session)
+def registrar(datos: Registro, session: SesionDB, request: Request):
+    return registrar_profesional(
+        datos, session, demo_auto_seed=request.app.state.settings.demo_auto_seed,
+    )
 
 
 @router.post("/login", response_model=ProfesionalPublico)
